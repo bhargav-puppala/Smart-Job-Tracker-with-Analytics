@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- To convert this into a full PWA later: add a real manifest.webmanifest file, service-worker.js, and link rel="manifest" in this head. -->
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Job Application Tracker</h1>
+        <p>Track your applications and update progress in one place.</p>
+        <button id="download-manifest" type="button" class="ghost-btn">
+          Download PWA Manifest
+        </button>
+      </header>
+
+      <section class="panel">
+        <h2>Add Job Application</h2>
+        <form id="application-form" class="form">
+          <div class="form-row">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" required />
+          </div>
+
+          <div class="form-row">
+            <label for="role">Role</label>
+            <input id="role" name="role" type="text" required />
+          </div>
+
+          <div class="form-row">
+            <label for="platform">Platform</label>
+            <select id="platform" name="platform">
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="Indeed">Indeed</option>
+              <option value="Referral">Referral</option>
+              <option value="Company Website">Company Website</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="notes">Notes (Optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Recruiter name, follow-up dates, etc."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-btn" type="submit" class="btn">Add Application</button>
+            <button id="cancel-edit-btn" type="button" class="secondary-btn hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <h2>Applications</h2>
+          <div class="controls-grid">
+            <div class="filter-wrap">
+              <label for="search-input">Search by Company or Role</label>
+              <input id="search-input" name="search-input" type="text" placeholder="e.g. Google, Frontend Developer" />
+            </div>
+
+            <div class="filter-wrap">
+              <label for="status-filter">Filter by Status</label>
+              <select id="status-filter" name="status-filter">
+              <option value="All">All</option>
+              <option value="Applied">Applied</option>
+              <option value="In Review">In Review</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Offered">Offered</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            </div>
+          </div>
+        </div>
+
+        <section class="summary-grid" aria-label="Application summary">
+          <article class="summary-card">
+            <p>Total Applications</p>
+            <h3 id="summary-total">0</h3>
+          </article>
+          <article class="summary-card">
+            <p>In Review</p>
+            <h3 id="summary-review">0</h3>
+          </article>
+          <article class="summary-card">
+            <p>Interview Scheduled</p>
+            <h3 id="summary-interview">0</h3>
+          </article>
+          <article class="summary-card">
+            <p>Offered</p>
+            <h3 id="summary-offered">0</h3>
+          </article>
+          <article class="summary-card">
+            <p>Rejected</p>
+            <h3 id="summary-rejected">0</h3>
+          </article>
+        </section>
+
+        <div id="applications-list" class="applications-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
